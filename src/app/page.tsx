@@ -285,10 +285,10 @@ async function apiGenerateCompetencyReport(summary: string): Promise<any> {
 function PhaseHeader({ icon, tag, title, subtitle }: { icon: string; tag: string; title: string; subtitle?: string }) {
   return (
     <div className="animate-fade-in-up mb-8">
-      {tag && <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-4" style={{ background: 'rgba(124,58,237,0.15)', color: '#a78bfa', border: '1px solid rgba(124,58,237,0.2)' }}>
+      {tag && <div className="wr-pill px-3 py-1 text-xs mb-4">
         <span>{icon}</span> {tag}
       </div>}
-      <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">{title}</h2>
+      <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tight mb-2">{title}</h2>
       {subtitle && <p className="text-base text-gray-400 max-w-2xl">{subtitle}</p>}
     </div>
   );
@@ -297,8 +297,7 @@ function PhaseHeader({ icon, tag, title, subtitle }: { icon: string; tag: string
 function NextButton({ onClick, disabled, label, loading }: { onClick: () => void; disabled?: boolean; label?: string; loading?: boolean }) {
   return (
     <button onClick={onClick} disabled={disabled || loading}
-      className="mt-6 px-8 py-3.5 rounded-xl font-semibold text-white transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 justify-center"
-      style={{ background: (disabled || loading) ? '#333' : 'linear-gradient(135deg, #7c3aed, #f59e0b)' }}>
+      className="wr-btn-primary mt-6 px-8 py-3.5 transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed hover:scale-[1.02] active:scale-[0.98] flex items-center gap-2 justify-center">
       {loading && <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
       {label || 'Continue →'}
     </button>
@@ -880,16 +879,18 @@ export default function DemoPage() {
   const finalTotalScore = (results.reduce((a, r) => a + r.evaluation.score, 0) + (pitchEval?.score || 0) + (negEval?.score || 0)) / (results.length + (pitchEval ? 1 : 0) + (negEval ? 1 : 0));
 
   return (
-    <main className="min-h-screen text-white font-sans" style={{ fontFamily: 'var(--font-inter)' }}>
+    <main className="relative min-h-screen text-white font-sans" style={{ fontFamily: 'var(--font-geist-sans)' }}>
+      {/* Ember corner frame, as on the live War Room site */}
+      <div className="wr-frame" aria-hidden="true"><span /><span /><span /><span /></div>
       {/* HEADER */}
-      <header className="sticky top-0 z-50 flex justify-between items-center px-4 sm:px-6 py-3 border-b border-white/5" style={{ background: 'rgba(10,10,18,0.85)', backdropFilter: 'blur(16px)' }}>
+      <header className="sticky top-0 z-50 flex justify-between items-center px-4 sm:px-6 py-3 border-b border-[#361713]" style={{ background: 'rgba(3,1,1,0.85)', backdropFilter: 'blur(16px)' }}>
         <div className="flex items-center gap-3">
-          <div className="h-8 w-8 rounded-lg flex items-center justify-center text-white font-black text-xs shadow-lg" style={{ background: 'linear-gradient(135deg, #7c3aed, #f59e0b)' }}>KK</div>
-          <span className="font-bold text-sm tracking-tight hidden sm:block">War Room <span className="ml-2 px-2 py-0.5 rounded text-[10px] font-bold tracking-widest uppercase" style={{ background: 'rgba(255,255,255,0.06)', color: '#9ca3af' }}>DEMO</span></span>
+          <div className="h-8 w-8 flex items-center justify-center text-white font-black text-xs shadow-lg shadow-ember/20" style={{ background: 'linear-gradient(135deg, #d40924, #e75f00)', clipPath: 'polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px)' }}>KK</div>
+          <span className="font-black text-sm uppercase tracking-wider hidden sm:block">War Room <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-mono tracking-[0.3em] uppercase border border-ember/30 text-ember" style={{ background: 'rgba(0,0,0,0.3)' }}>DEMO</span></span>
         </div>
         {stage !== 'WELCOME' && stage !== 'REPORT' && (
           <div className="flex items-center gap-3">
-            <span className="text-[10px] font-bold tracking-widest uppercase text-gray-500">
+            <span className="text-[10px] font-mono tracking-[0.3em] uppercase text-ember">
               {stage === 'INTRODUCTION' ? 'YOUR IDEA' :
                stage === 'LOADING_SCENARIO' || stage === 'LOADING_FOLLOWUP' || stage === 'EVALUATING' ? 'AI THINKING...' :
                stage === 'SCENARIO' ? `ROUND ${currentRound} — CHOOSE` :
@@ -902,7 +903,7 @@ export default function DemoPage() {
         )}
         {stage !== 'WELCOME' && (
           <div className="flex items-center gap-2">
-            <span className="text-xs text-gray-500 hidden sm:block">
+            <span className="text-xs font-mono text-gray-500 hidden sm:block">
               {stage === 'PITCH_INTRO' || stage === 'PITCHING' || stage === 'PITCH_FEEDBACK' ? '4/5' :
                stage === 'NEGOTIATION_INTRO' || stage === 'NEGOTIATION' || stage === 'NEGOTIATION_FEEDBACK' ? '5/5' :
                stage === 'REPORT' ? '5/5' : `${currentRound}/5`}
@@ -928,11 +929,11 @@ export default function DemoPage() {
           {stage === 'WELCOME' && (
             <div className="flex flex-col items-center justify-center min-h-[70vh] text-center max-w-3xl mx-auto animate-fade-in-up">
               <div className="text-6xl mb-6 animate-float">⚔️</div>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-6" style={{ background: 'rgba(124,58,237,0.15)', color: '#a78bfa', border: '1px solid rgba(124,58,237,0.2)' }}>
-                <span className="w-2 h-2 rounded-full bg-violet-500 animate-pulse" /> AI-Powered Demo
+              <div className="wr-pill px-4 py-2 text-xs mb-6" style={{ background: 'rgba(231,95,0,0.1)' }}>
+                <span className="w-2 h-2 rounded-full bg-ember animate-pulse" /> AI-Powered Demo
               </div>
-              <h1 className="text-5xl sm:text-6xl font-black tracking-tight mb-4">
-                KK&apos;s <span className="bg-clip-text text-transparent animate-gradient" style={{ backgroundImage: 'linear-gradient(135deg, #7c3aed, #f59e0b, #ef4444, #7c3aed)' }}>War Room</span>
+              <h1 className="text-5xl sm:text-7xl font-black uppercase tracking-tight mb-4">
+                KK&apos;s <span className="fire-text">War Room</span>
               </h1>
               <p className="text-xl text-gray-400 mb-4 leading-relaxed max-w-xl">
                 Describe your idea. Face AI-generated scenarios. Prove your founder instincts.
@@ -942,7 +943,7 @@ export default function DemoPage() {
               </p>
               <div className="flex flex-wrap gap-3 justify-center mb-10">
                 {['💡 Introduce', '🎯 Scenarios', '🔀 Follow-ups', '🎤 Voice/Text', '🤖 AI Feedback', '📊 Report'].map((s, i) => (
-                  <span key={i} className="px-3 py-1.5 rounded-lg text-xs font-medium glass-card-light">{s}</span>
+                  <span key={i} className="px-3 py-1.5 text-xs font-medium glass-card-light">{s}</span>
                 ))}
               </div>
               <form
@@ -969,8 +970,7 @@ export default function DemoPage() {
                 {emailError && <div className="w-full text-sm text-red-400 mb-4 p-3 rounded-xl text-left" style={{ background: 'rgba(239,68,68,0.1)', border: '1px solid rgba(239,68,68,0.2)' }}>{emailError}</div>}
 
                 <button type="submit" disabled={registering}
-                  className="px-10 py-4 rounded-2xl text-lg font-bold text-white shadow-2xl transition-all hover:scale-105 active:scale-95 animate-glow disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #7c3aed, #f59e0b)' }}>
+                  className="wr-btn-primary px-10 py-4 text-lg shadow-2xl transition-all hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2">
                   {registering && <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />}
                   Start the Demo
                 </button>
@@ -1016,10 +1016,10 @@ export default function DemoPage() {
           {stage === 'LOADING_SCENARIO' && (
             <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in-up">
               <div className="relative mb-8">
-                <div className="w-20 h-20 rounded-full border-4 border-violet-500/20 border-t-violet-500 animate-spin" />
+                <div className="w-20 h-20 rounded-full border-4 border-ember/20 border-t-ember animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center text-2xl">🤖</div>
               </div>
-              <h3 className="text-xl font-bold mb-2">Generating Scenario {currentRound}...</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Generating Scenario {currentRound}...</h3>
               <p className="text-gray-400 text-sm max-w-md">Our AI is analyzing your business idea and crafting a realistic challenge for you to tackle.</p>
             </div>
           )}
@@ -1031,7 +1031,7 @@ export default function DemoPage() {
                 subtitle={scenario.context} />
 
               {/* Scenario Question */}
-              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(245,158,11,0.2)' }}>
+              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(234,181,50,0.2)' }}>
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl mt-0.5">⚠️</span>
                   <p className="text-gray-200 leading-relaxed">{scenario.question}</p>
@@ -1067,11 +1067,11 @@ export default function DemoPage() {
           {stage === 'LOADING_FOLLOWUP' && selectedOption && (
             <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in-up">
               <div className="relative mb-8">
-                <div className="w-20 h-20 rounded-full border-4 border-amber-500/20 border-t-amber-500 animate-spin" />
+                <div className="w-20 h-20 rounded-full border-4 border-gold/20 border-t-gold animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center text-2xl">🔀</div>
               </div>
-              <h3 className="text-xl font-bold mb-2">Generating Follow-up...</h3>
-              <div className="glass-card p-4 mb-4 max-w-md" style={{ borderColor: 'rgba(124,58,237,0.2)' }}>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Generating Follow-up...</h3>
+              <div className="glass-card p-4 mb-4 max-w-md" style={{ borderColor: 'rgba(231,95,0,0.2)' }}>
                 <p className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1">Your choice:</p>
                 <p className="text-sm text-gray-300">&quot;{selectedOption.text}&quot;</p>
               </div>
@@ -1093,14 +1093,14 @@ export default function DemoPage() {
                   <p className="text-xs text-gray-400 mt-1 line-clamp-2">{scenario.question}</p>
                 </div>
                 <div className="breadcrumb-choice">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-violet-400">Your choice</span>
-                  <p className="text-sm text-violet-300 mt-1">&quot;{selectedOption.text}&quot;</p>
-                  <p className="text-xs text-amber-400/70 mt-1 italic">{selectedOption.feedback}</p>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-gold">Your choice</span>
+                  <p className="text-sm text-gold mt-1">&quot;{selectedOption.text}&quot;</p>
+                  <p className="text-xs text-gold/70 mt-1 italic">{selectedOption.feedback}</p>
                 </div>
               </div>
 
               {/* Follow-up Question */}
-              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(6,182,212,0.3)' }}>
+              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(234,181,50,0.3)' }}>
                 <div className="flex items-start gap-3 mb-2">
                   <span className="text-2xl mt-0.5">🔀</span>
                   <p className="text-gray-200 leading-relaxed">{followupScenario.question}</p>
@@ -1113,9 +1113,9 @@ export default function DemoPage() {
                   onClick={() => { setResponseMode('text'); setAudioBlob(null); setTranscript(''); }}
                   className="flex-1 px-4 py-3 rounded-xl text-sm font-semibold transition-all"
                   style={{
-                    background: responseMode === 'text' ? 'rgba(124,58,237,0.15)' : 'rgba(255,255,255,0.03)',
-                    border: `2px solid ${responseMode === 'text' ? '#7c3aed' : 'rgba(255,255,255,0.06)'}`,
-                    color: responseMode === 'text' ? '#a78bfa' : '#9ca3af',
+                    background: responseMode === 'text' ? 'rgba(231,95,0,0.15)' : 'rgba(255,255,255,0.03)',
+                    border: `2px solid ${responseMode === 'text' ? '#e75f00' : 'rgba(255,255,255,0.06)'}`,
+                    color: responseMode === 'text' ? '#eab532' : '#8a7e75',
                   }}>
                   ✏️ Type Response
                 </button>
@@ -1125,7 +1125,7 @@ export default function DemoPage() {
                   style={{
                     background: responseMode === 'voice' ? 'rgba(239,68,68,0.15)' : 'rgba(255,255,255,0.03)',
                     border: `2px solid ${responseMode === 'voice' ? '#ef4444' : 'rgba(255,255,255,0.06)'}`,
-                    color: responseMode === 'voice' ? '#fca5a5' : '#9ca3af',
+                    color: responseMode === 'voice' ? '#fca5a5' : '#8a7e75',
                   }}>
                   🎤 Voice Response
                 </button>
@@ -1155,7 +1155,7 @@ export default function DemoPage() {
                       <button
                         onClick={recording ? stopRecording : startRecording}
                         className="relative w-24 h-24 rounded-full flex items-center justify-center text-2xl font-bold shadow-2xl transition-all hover:scale-105"
-                        style={{ background: recording ? '#ef4444' : audioBlob ? '#10b981' : 'linear-gradient(135deg, #7c3aed, #3b82f6)' }}>
+                        style={{ background: recording ? '#ef4444' : audioBlob ? '#10b981' : 'linear-gradient(to right, #d40924, #e75f00)' }}>
                         {recording ? '⏹' : audioBlob ? '🔄' : '🎤'}
                       </button>
                     </div>
@@ -1182,8 +1182,8 @@ export default function DemoPage() {
                     </div>
 
                     {/* Voice Duration Warning */}
-                    <div className="w-full p-3 rounded-lg mb-4" style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)' }}>
-                      <p className="text-xs text-amber-300 font-semibold flex items-start gap-2">
+                    <div className="w-full p-3 rounded-lg mb-4" style={{ background: 'rgba(234,181,50,0.1)', border: '1px solid rgba(234,181,50,0.3)' }}>
+                      <p className="text-xs text-[#f5d27a] font-semibold flex items-start gap-2">
                         <span>⏱️</span>
                         <span><strong>Important:</strong> Please speak for at least 15 seconds for AI to properly detect and analyze your voice.</span>
                       </p>
@@ -1213,10 +1213,10 @@ export default function DemoPage() {
           {stage === 'EVALUATING' && (
             <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in-up">
               <div className="relative mb-8">
-                <div className="w-20 h-20 rounded-full border-4 border-amber-500/20 border-t-amber-500 animate-spin" />
+                <div className="w-20 h-20 rounded-full border-4 border-gold/20 border-t-gold animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center text-2xl">🧠</div>
               </div>
-              <h3 className="text-xl font-bold mb-2">Evaluating Your Response...</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Evaluating Your Response...</h3>
               <p className="text-gray-400 text-sm max-w-md">Our AI mentor is analyzing your strategic thinking, business acumen, and decision-making ability.</p>
             </div>
           )}
@@ -1228,10 +1228,10 @@ export default function DemoPage() {
                 subtitle={scenario.context} />
 
               {/* Decision Path Summary */}
-              <div className="glass-card p-5 mb-6" style={{ borderColor: 'rgba(124,58,237,0.2)' }}>
+              <div className="glass-card p-5 mb-6" style={{ borderColor: 'rgba(231,95,0,0.2)' }}>
                 <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-3">🗺️ Your Decision Path</h4>
                 <div className="flex items-start gap-3 mb-2">
-                  <div className="decision-path-dot" style={{ background: '#7c3aed' }} />
+                  <div className="decision-path-dot" style={{ background: '#e75f00' }} />
                   <div>
                     <p className="text-[10px] font-bold uppercase text-gray-500">Option Chosen</p>
                     <p className="text-sm text-gray-300">{selectedOption.text}</p>
@@ -1239,7 +1239,7 @@ export default function DemoPage() {
                 </div>
                 <div className="decision-path-line" />
                 <div className="flex items-start gap-3">
-                  <div className="decision-path-dot" style={{ background: '#06b6d4' }} />
+                  <div className="decision-path-dot" style={{ background: '#eab532' }} />
                   <div>
                     <p className="text-[10px] font-bold uppercase text-gray-500">Follow-up Challenge</p>
                     <p className="text-xs text-gray-400">{followupScenario.question}</p>
@@ -1248,9 +1248,9 @@ export default function DemoPage() {
               </div>
 
               {/* Score */}
-              <div className="glass-card p-6 mb-6 text-center" style={{ borderColor: currentEval.score >= 7 ? 'rgba(16,185,129,0.3)' : currentEval.score >= 4 ? 'rgba(245,158,11,0.3)' : 'rgba(239,68,68,0.3)' }}>
+              <div className="glass-card p-6 mb-6 text-center" style={{ borderColor: currentEval.score >= 7 ? 'rgba(16,185,129,0.3)' : currentEval.score >= 4 ? 'rgba(234,181,50,0.3)' : 'rgba(239,68,68,0.3)' }}>
                 <div className="text-5xl font-black mb-2" style={{
-                  color: currentEval.score >= 7 ? '#10b981' : currentEval.score >= 4 ? '#f59e0b' : '#ef4444'
+                  color: currentEval.score >= 7 ? '#10b981' : currentEval.score >= 4 ? '#eab532' : '#ef4444'
                 }}>
                   {currentEval.score}<span className="text-lg text-gray-500">/10</span>
                 </div>
@@ -1263,8 +1263,8 @@ export default function DemoPage() {
               {'clarity' in currentEval && (
                 <div className="glass-card p-5 mb-6 space-y-3">
                   <h4 className="text-sm font-bold text-gray-300 mb-3">🎤 Voice Delivery</h4>
-                  <ScoreBar label="Clarity" value={(currentEval as DemoVoiceEvaluation).clarity} max={5} color="#3b82f6" />
-                  <ScoreBar label="Confidence" value={(currentEval as DemoVoiceEvaluation).confidence} max={5} color="#a855f7" />
+                  <ScoreBar label="Clarity" value={(currentEval as DemoVoiceEvaluation).clarity} max={5} color="#ff8c00" />
+                  <ScoreBar label="Confidence" value={(currentEval as DemoVoiceEvaluation).confidence} max={5} color="#eab532" />
                   {'transcription' in currentEval && (currentEval as DemoVoiceEvaluation).transcription && (
                     <div className="mt-4 p-3 rounded-lg" style={{ background: 'rgba(255,255,255,0.03)' }}>
                       <p className="text-xs text-gray-500 mb-1 font-bold uppercase">What you said:</p>
@@ -1295,12 +1295,12 @@ export default function DemoPage() {
                   </div>
                 )}
                 {currentEval.weaknesses && currentEval.weaknesses.length > 0 && (
-                  <div className="glass-card p-5" style={{ borderColor: 'rgba(245,158,11,0.2)' }}>
-                    <h4 className="text-sm font-bold text-amber-400 mb-3">⚠️ Areas to Improve</h4>
+                  <div className="glass-card p-5" style={{ borderColor: 'rgba(234,181,50,0.2)' }}>
+                    <h4 className="text-sm font-bold text-gold mb-3">⚠️ Areas to Improve</h4>
                     <ul className="space-y-2">
                       {currentEval.weaknesses.map((w, i) => (
                         <li key={i} className="text-xs text-gray-300 flex items-start gap-2">
-                          <span className="text-amber-400 mt-0.5">•</span>{w}
+                          <span className="text-gold mt-0.5">•</span>{w}
                         </li>
                       ))}
                     </ul>
@@ -1341,7 +1341,7 @@ export default function DemoPage() {
             <div className="max-w-2xl mx-auto animate-fade-in-up">
               <PhaseHeader icon="🎤" tag="PHASE 4" title="Investor Pitch" subtitle={pitchData.context} />
 
-              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(59,130,246,0.3)' }}>
+              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(255,140,0,0.3)' }}>
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl mt-0.5">💬</span>
                   <p className="text-gray-200 leading-relaxed font-medium text-lg">{pitchData.question}</p>
@@ -1354,9 +1354,9 @@ export default function DemoPage() {
                   onClick={() => { setResponseMode('text'); setAudioBlob(null); setTranscript(''); }}
                   className="flex-1 px-4 py-3 rounded-xl text-sm font-semibold transition-all"
                   style={{
-                    background: responseMode === 'text' ? 'rgba(59,130,246,0.15)' : 'rgba(255,255,255,0.03)',
-                    border: `2px solid ${responseMode === 'text' ? '#3b82f6' : 'rgba(255,255,255,0.06)'}`,
-                    color: responseMode === 'text' ? '#93c5fd' : '#9ca3af',
+                    background: responseMode === 'text' ? 'rgba(255,140,0,0.15)' : 'rgba(255,255,255,0.03)',
+                    border: `2px solid ${responseMode === 'text' ? '#ff8c00' : 'rgba(255,255,255,0.06)'}`,
+                    color: responseMode === 'text' ? '#ffc27a' : '#8a7e75',
                   }}>
                   ✏️ Type Your Pitch
                 </button>
@@ -1366,7 +1366,7 @@ export default function DemoPage() {
                   style={{
                     background: responseMode === 'voice' ? 'rgba(239,68,68,0.15)' : 'rgba(255,255,255,0.03)',
                     border: `2px solid ${responseMode === 'voice' ? '#ef4444' : 'rgba(255,255,255,0.06)'}`,
-                    color: responseMode === 'voice' ? '#fca5a5' : '#9ca3af',
+                    color: responseMode === 'voice' ? '#fca5a5' : '#8a7e75',
                   }}>
                   🎤 Record Your Pitch
                 </button>
@@ -1401,7 +1401,7 @@ export default function DemoPage() {
                       <button
                         onClick={recording ? stopRecording : startRecording}
                         className="relative w-24 h-24 rounded-full flex items-center justify-center text-2xl font-bold shadow-2xl transition-all hover:scale-105"
-                        style={{ background: recording ? '#ef4444' : audioBlob ? '#10b981' : 'linear-gradient(135deg, #3b82f6, #7c3aed)' }}>
+                        style={{ background: recording ? '#ef4444' : audioBlob ? '#10b981' : 'linear-gradient(to right, #d40924, #e75f00)' }}>
                         {recording ? '⏹' : audioBlob ? '🔄' : '🎤'}
                       </button>
                     </div>
@@ -1420,7 +1420,7 @@ export default function DemoPage() {
                             Recording Pitch... {formatTime(recTime)}
                           </span>
                           {recTime < 15 && (
-                            <span className="text-[10px] text-amber-500/80 animate-pulse">
+                            <span className="text-[10px] text-gold/80 animate-pulse">
                               Keep speaking! Minimum 15 seconds required for AI analysis.
                             </span>
                           )}
@@ -1462,14 +1462,14 @@ export default function DemoPage() {
             <div className="max-w-2xl mx-auto animate-fade-in-up">
               <PhaseHeader icon="📊" tag="PITCH FEEDBACK" title="Pitch Evaluation" />
 
-              <div className="glass-card p-8 mb-6 text-center" style={{ borderColor: 'rgba(59,130,246,0.3)' }}>
-                <div className="text-5xl font-black mb-2 text-blue-400">{pitchEval.score}<span className="text-lg text-gray-500">/10</span></div>
+              <div className="glass-card p-8 mb-6 text-center" style={{ borderColor: 'rgba(255,140,0,0.3)' }}>
+                <div className="text-5xl font-black mb-2 text-[#ff8c00]">{pitchEval.score}<span className="text-lg text-gray-500">/10</span></div>
                 <p className="text-sm text-gray-400">Investor Impression</p>
               </div>
 
               <div className="glass-card p-5 mb-6 space-y-3">
-                <ScoreBar label="Clarity" value={pitchEval.clarity} max={5} color="#3b82f6" />
-                <ScoreBar label="Confidence" value={pitchEval.confidence} max={5} color="#a855f7" />
+                <ScoreBar label="Clarity" value={pitchEval.clarity} max={5} color="#ff8c00" />
+                <ScoreBar label="Confidence" value={pitchEval.confidence} max={5} color="#eab532" />
               </div>
 
               <div className="glass-card p-6 mb-6">
@@ -1486,7 +1486,7 @@ export default function DemoPage() {
             <div className="max-w-2xl mx-auto animate-fade-in-up">
               <PhaseHeader icon="🤔" tag={`PITCH Q&A — QUESTION ${pitchQnARound}/2`} title="Investor Follow-up" subtitle={pitchQnaData.context} />
 
-              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(59,130,246,0.3)' }}>
+              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(255,140,0,0.3)' }}>
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl mt-0.5">💬</span>
                   <p className="text-gray-200 leading-relaxed font-medium text-lg">{pitchQnaData.question}</p>
@@ -1499,9 +1499,9 @@ export default function DemoPage() {
                   onClick={() => { setResponseMode('text'); setAudioBlob(null); setTranscript(''); }}
                   className="flex-1 px-4 py-3 rounded-xl text-sm font-semibold transition-all"
                   style={{
-                    background: responseMode === 'text' ? 'rgba(59,130,246,0.15)' : 'rgba(255,255,255,0.03)',
-                    border: `2px solid ${responseMode === 'text' ? '#3b82f6' : 'rgba(255,255,255,0.06)'}`,
-                    color: responseMode === 'text' ? '#93c5fd' : '#9ca3af',
+                    background: responseMode === 'text' ? 'rgba(255,140,0,0.15)' : 'rgba(255,255,255,0.03)',
+                    border: `2px solid ${responseMode === 'text' ? '#ff8c00' : 'rgba(255,255,255,0.06)'}`,
+                    color: responseMode === 'text' ? '#ffc27a' : '#8a7e75',
                   }}>
                   ✏️ Type Response
                 </button>
@@ -1511,7 +1511,7 @@ export default function DemoPage() {
                   style={{
                     background: responseMode === 'voice' ? 'rgba(239,68,68,0.15)' : 'rgba(255,255,255,0.03)',
                     border: `2px solid ${responseMode === 'voice' ? '#ef4444' : 'rgba(255,255,255,0.06)'}`,
-                    color: responseMode === 'voice' ? '#fca5a5' : '#9ca3af',
+                    color: responseMode === 'voice' ? '#fca5a5' : '#8a7e75',
                   }}>
                   🎤 Record Response
                 </button>
@@ -1537,7 +1537,7 @@ export default function DemoPage() {
                       <button
                         onClick={recording ? stopRecording : startRecording}
                         className="relative w-24 h-24 rounded-full flex items-center justify-center text-2xl font-bold shadow-2xl transition-all hover:scale-105"
-                        style={{ background: recording ? '#ef4444' : audioBlob ? '#10b981' : 'linear-gradient(135deg, #3b82f6, #7c3aed)' }}>
+                        style={{ background: recording ? '#ef4444' : audioBlob ? '#10b981' : 'linear-gradient(to right, #d40924, #e75f00)' }}>
                         {recording ? '⏹' : audioBlob ? '🔄' : '🎤'}
                       </button>
                     </div>
@@ -1553,8 +1553,8 @@ export default function DemoPage() {
                     </div>
 
                     {/* Voice Duration Warning */}
-                    <div className="w-full p-3 rounded-lg mt-4" style={{ background: 'rgba(245,158,11,0.1)', border: '1px solid rgba(245,158,11,0.3)' }}>
-                      <p className="text-xs text-amber-300 font-semibold flex items-start gap-2">
+                    <div className="w-full p-3 rounded-lg mt-4" style={{ background: 'rgba(234,181,50,0.1)', border: '1px solid rgba(234,181,50,0.3)' }}>
+                      <p className="text-xs text-[#f5d27a] font-semibold flex items-start gap-2">
                         <span>⏱️</span>
                         <span><strong>Important:</strong> Please speak for at least 15 seconds for AI to properly detect and analyze your voice.</span>
                       </p>
@@ -1579,8 +1579,8 @@ export default function DemoPage() {
             <div className="max-w-2xl mx-auto animate-fade-in-up">
               <PhaseHeader icon="📊" tag={`Q&A ROUND ${pitchQnARound} RESULT`} title="Investor Reaction" />
 
-              <div className="glass-card p-8 mb-6 text-center" style={{ borderColor: 'rgba(59,130,246,0.3)' }}>
-                <div className="text-5xl font-black mb-2 text-blue-400">{pitchQnaEval.score}<span className="text-lg text-gray-500">/10</span></div>
+              <div className="glass-card p-8 mb-6 text-center" style={{ borderColor: 'rgba(255,140,0,0.3)' }}>
+                <div className="text-5xl font-black mb-2 text-[#ff8c00]">{pitchQnaEval.score}<span className="text-lg text-gray-500">/10</span></div>
                 <p className="text-sm text-gray-400">Response Quality</p>
               </div>
 
@@ -1619,7 +1619,7 @@ export default function DemoPage() {
             <div className="max-w-2xl mx-auto animate-fade-in-up">
               <PhaseHeader icon="🤝" tag={`NEGOTIATION ROUND ${negotiationRound}/2 ${negotiationRound === 2 ? '- FINALIZE' : ''}`} title="The Deal" subtitle={negData.context} />
 
-              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(236,72,153,0.3)' }}>
+              <div className="glass-card p-6 sm:p-8 mb-6" style={{ borderColor: 'rgba(229,52,0,0.3)' }}>
                 <div className="flex items-start gap-3 mb-4">
                   <span className="text-2xl mt-0.5">💰</span>
                   <p className="text-gray-200 leading-relaxed font-semibold italic">{negData.question}</p>
@@ -1647,8 +1647,8 @@ export default function DemoPage() {
             <div className="max-w-2xl mx-auto animate-fade-in-up">
               <PhaseHeader icon="🤝" tag="NEGOTIATION RESULT" title="The Deal Outcome" />
 
-              <div className="glass-card p-8 mb-6 text-center" style={{ borderColor: 'rgba(236,72,153,0.3)' }}>
-                <div className="text-5xl font-black mb-2 text-pink-400">{negEval.score}<span className="text-lg text-gray-500">/10</span></div>
+              <div className="glass-card p-8 mb-6 text-center" style={{ borderColor: 'rgba(229,52,0,0.3)' }}>
+                <div className="text-5xl font-black mb-2 text-flame">{negEval.score}<span className="text-lg text-gray-500">/10</span></div>
                 <p className="text-sm text-gray-400">Negotiation Effectiveness</p>
               </div>
 
@@ -1665,10 +1665,10 @@ export default function DemoPage() {
           {stage === 'LOADING_REPORT' && (
             <div className="flex flex-col items-center justify-center min-h-[50vh] text-center animate-fade-in-up">
               <div className="relative mb-8">
-                <div className="w-20 h-20 rounded-full border-4 border-violet-500/20 border-t-violet-500 animate-spin" />
+                <div className="w-20 h-20 rounded-full border-4 border-ember/20 border-t-ember animate-spin" />
                 <div className="absolute inset-0 flex items-center justify-center text-2xl">📊</div>
               </div>
-              <h3 className="text-xl font-bold mb-2">Analyzing Your Performance...</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Analyzing Your Performance...</h3>
               <p className="text-gray-400 text-sm max-w-md">Aggregating scenarios, pitch decisions, and negotiation leverage into a final competency breakdown.</p>
             </div>
           )}
@@ -1678,18 +1678,15 @@ export default function DemoPage() {
             <div className="max-w-3xl mx-auto animate-fade-in-up pb-20">
               <div className="text-center mb-12">
                 <div className="text-6xl mb-4">🏆</div>
-                <h2 className="text-4xl font-black mb-2">Demo Complete!</h2>
+                <h2 className="text-4xl font-black uppercase tracking-tight mb-2">Demo <span className="fire-text">Complete!</span></h2>
                 <p className="text-gray-400">Here&apos;s how you performed across the full War Room Demo.</p>
               </div>
 
               {/* Overall Score */}
-              <div className="glass-card p-8 mb-8 text-center" style={{ borderColor: 'rgba(124,58,237,0.3)' }}>
+              <div className="glass-card p-8 mb-8 text-center" style={{ borderColor: 'rgba(231,95,0,0.3)' }}>
                 <div className="text-sm text-gray-500 mb-2 font-bold uppercase tracking-widest">Aggregate Founder Score</div>
-                <div className="text-7xl font-black mb-2" style={{
-                  background: 'linear-gradient(135deg, #7c3aed, #f59e0b)',
-                  WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
-                }}>
-                  {finalTotalScore.toFixed(1)}<span className="text-2xl" style={{ WebkitTextFillColor: '#6b7280' }}>/10</span>
+                <div className="text-7xl font-black mb-2 fire-text">
+                  {finalTotalScore.toFixed(1)}<span className="text-2xl" style={{ WebkitTextFillColor: '#8a7e75' }}>/10</span>
                 </div>
                 <p className="text-sm text-gray-400">
                   {finalTotalScore >= 8 ? 'Outstanding! You think like a seasoned founder.' : finalTotalScore >= 6 ? 'Strong performance. Your instincts are solid.' : finalTotalScore >= 4 ? 'Good effort. The War Room will sharpen these skills.' : 'Lots of growth room — the full simulation will push you further.'}
@@ -1698,11 +1695,11 @@ export default function DemoPage() {
 
               {reportData && reportData.entrepreneurType && (
                 <div className="text-center mb-10 animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-                  <div className="inline-block px-8 py-3 rounded-xl text-2xl font-black mb-3 shadow-lg shadow-indigo-500/20"
-                    style={{ background: 'linear-gradient(135deg, #6366f1, #8b5cf6)', color: 'white' }}>
+                  <div className="inline-block px-8 py-3 rounded-xl text-2xl font-black mb-3 shadow-lg shadow-ember/20"
+                    style={{ background: 'linear-gradient(to right, #d40924, #e75f00)', color: 'white' }}>
                     {reportData.entrepreneurType}
                   </div>
-                  <p className="text-gray-400 text-base mb-4">Organizational Role: <strong className="text-violet-300">{reportData.organizationalRole}</strong></p>
+                  <p className="text-gray-400 text-base mb-4">Organizational Role: <strong className="text-gold">{reportData.organizationalRole}</strong></p>
                   {reportData.archetypeNarrative && (
                     <p className="text-gray-300 leading-relaxed max-w-2xl mx-auto text-sm">{reportData.archetypeNarrative}</p>
                   )}
@@ -1717,7 +1714,7 @@ export default function DemoPage() {
                     <div key={i} className="glass-card p-5">
                       <div className="flex justify-between items-center mb-2">
                         <span className="text-xs font-bold text-gray-400 uppercase">Round {r.round}</span>
-                        <span className="text-sm font-bold font-mono" style={{ color: r.evaluation.score >= 7 ? '#10b981' : '#f59e0b' }}>{r.evaluation.score}/10</span>
+                        <span className="text-sm font-bold font-mono" style={{ color: r.evaluation.score >= 7 ? '#10b981' : '#eab532' }}>{r.evaluation.score}/10</span>
                       </div>
                       <p className="text-xs text-gray-500 line-clamp-2">{r.scenario.context}</p>
                     </div>
@@ -1730,8 +1727,8 @@ export default function DemoPage() {
                   {pitchEval && (
                     <div className="glass-card p-5">
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-xs font-bold text-blue-400 uppercase">Elevator Pitch</span>
-                        <span className="text-sm font-bold font-mono text-blue-400">{pitchEval.score}/10</span>
+                        <span className="text-xs font-bold text-[#ff8c00] uppercase">Elevator Pitch</span>
+                        <span className="text-sm font-bold font-mono text-[#ff8c00]">{pitchEval.score}/10</span>
                       </div>
                       <p className="text-xs text-gray-500">Communication & Delivery</p>
                     </div>
@@ -1739,8 +1736,8 @@ export default function DemoPage() {
                   {negEval && (
                     <div className="glass-card p-5">
                       <div className="flex justify-between items-center mb-2">
-                        <span className="text-xs font-bold text-pink-400 uppercase">Negotiation</span>
-                        <span className="text-sm font-bold font-mono text-pink-400">{negEval.score}/10</span>
+                        <span className="text-xs font-bold text-flame uppercase">Negotiation</span>
+                        <span className="text-sm font-bold font-mono text-flame">{negEval.score}/10</span>
                       </div>
                       <p className="text-xs text-gray-500">Deal-making & Pragmatism</p>
                     </div>
@@ -1750,22 +1747,22 @@ export default function DemoPage() {
 
               {/* FULL COMPETENCY PROFILE */}
               {reportData?.competencies && (
-                <div className="glass-card p-6 sm:p-8 mb-8" style={{ borderColor: 'rgba(124,58,237,0.2)' }}>
-                  <h4 className="text-base font-bold text-violet-400 mb-6 uppercase tracking-widest">Detailed Competency Profile</h4>
+                <div className="glass-card p-6 sm:p-8 mb-8" style={{ borderColor: 'rgba(231,95,0,0.2)' }}>
+                  <h4 className="text-base font-bold text-gold mb-6 uppercase tracking-widest">Detailed Competency Profile</h4>
                   <div className="space-y-4">
                     {reportData.competencies.map((comp: any, i: number) => {
                       const getCatColor = (cat: string) => {
                         switch (cat) {
                           case 'NATURAL_DOMINANT': return { bg: 'rgba(16,185,129,0.12)', text: '#34d399' };
-                          case 'STRONG': return { bg: 'rgba(59,130,246,0.12)', text: '#60a5fa' };
-                          case 'FUNCTIONAL': return { bg: 'rgba(245,158,11,0.12)', text: '#fbbf24' };
+                          case 'STRONG': return { bg: 'rgba(255,140,0,0.12)', text: '#ff8c00' };
+                          case 'FUNCTIONAL': return { bg: 'rgba(234,181,50,0.12)', text: '#f5d27a' };
                           case 'DEVELOPMENT_REQUIRED': return { bg: 'rgba(239,68,68,0.12)', text: '#fca5a5' };
                           case 'HIGH_RISK': return { bg: 'rgba(239,68,68,0.2)', text: '#ef4444' };
-                          default: return { bg: 'rgba(139,92,246,0.15)', text: '#c4b5fd' };
+                          default: return { bg: 'rgba(234,181,50,0.15)', text: '#f5d27a' };
                         }
                       };
                       const catCols = getCatColor(comp.category);
-                      const barColor = comp.score >= 8 ? '#10b981' : comp.score >= 6 ? '#3b82f6' : comp.score >= 4 ? '#f59e0b' : '#ef4444';
+                      const barColor = comp.score >= 8 ? '#10b981' : comp.score >= 6 ? '#ff8c00' : comp.score >= 4 ? '#eab532' : '#ef4444';
                       
                       return (
                         <div key={i} className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 w-full">
@@ -1793,14 +1790,14 @@ export default function DemoPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
                 {reportData?.roleFitMap && (
-                  <div className="glass-card p-6" style={{ borderColor: 'rgba(6,182,212,0.2)' }}>
-                    <h4 className="text-sm font-bold text-cyan-400 mb-3 uppercase tracking-widest">Role Fit Analysis</h4>
+                  <div className="glass-card p-6" style={{ borderColor: 'rgba(234,181,50,0.2)' }}>
+                    <h4 className="text-sm font-bold text-gold mb-3 uppercase tracking-widest">Role Fit Analysis</h4>
                     <p className="text-xl font-black text-white mb-2">{reportData.roleFitMap.role}</p>
                     <p className="text-sm text-gray-400 mb-4">{reportData.roleFitMap.bestEnvironment}</p>
                     {reportData.roleFitMap.dominantCompetencies && reportData.roleFitMap.dominantCompetencies.length > 0 && (
                       <div className="flex flex-wrap gap-2">
                         {reportData.roleFitMap.dominantCompetencies.map((c: string, i: number) => (
-                          <span key={i} className="text-[10px] font-bold uppercase tracking-wider border border-white/10 text-cyan-300 px-2 py-1 rounded-md">{c}</span>
+                          <span key={i} className="text-[10px] font-bold uppercase tracking-wider border border-white/10 text-gold px-2 py-1 rounded-md">{c}</span>
                         ))}
                       </div>
                     )}
@@ -1808,12 +1805,12 @@ export default function DemoPage() {
                 )}
 
                 {reportData?.actionPlan && reportData.actionPlan.length > 0 && (
-                  <div className="glass-card p-6" style={{ borderColor: 'rgba(245,158,11,0.2)' }}>
-                    <h4 className="text-sm font-bold text-amber-400 mb-4 uppercase tracking-widest">Action Plan</h4>
+                  <div className="glass-card p-6" style={{ borderColor: 'rgba(234,181,50,0.2)' }}>
+                    <h4 className="text-sm font-bold text-gold mb-4 uppercase tracking-widest">Action Plan</h4>
                     <div className="space-y-3">
                       {reportData.actionPlan.map((item: any, i: number) => (
                         <div key={i} className="p-3 rounded-lg bg-white/5 border border-white/10">
-                          <div className="font-bold text-amber-500 text-xs mb-1 uppercase">{item.competency}</div>
+                          <div className="font-bold text-gold text-xs mb-1 uppercase">{item.competency}</div>
                           <p className="text-gray-300 text-sm mb-2">{item.action}</p>
                           <span className="text-[10px] font-bold text-gray-500 uppercase tracking-wider px-2 py-0.5 rounded bg-black/20">{item.targetDate}</span>
                         </div>
@@ -1824,18 +1821,17 @@ export default function DemoPage() {
               </div>
 
               {/* CTA */}
-              <div className="glass-card p-8 text-center" style={{ borderColor: 'rgba(124,58,237,0.3)', background: 'rgba(124,58,237,0.05)' }}>
-                <h3 className="text-xl font-bold mb-3">Ready for the full experience?</h3>
+              <div className="glass-card p-8 text-center" style={{ borderColor: 'rgba(231,95,0,0.3)', background: 'rgba(231,95,0,0.05)' }}>
+                <h3 className="text-xl font-black uppercase tracking-tight mb-3">Ready for the full experience?</h3>
                 <p className="text-sm text-gray-400 mb-6 max-w-md mx-auto">
                   The complete War Room simulation includes investor panels, team management, financial crises, and deep AI-powered analytics — all personalized to your startup.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
                   <button onClick={handleRestart}
-                    className="px-8 py-3 rounded-xl border-2 border-white/10 text-gray-300 hover:text-white hover:border-white/20 transition font-semibold">
+                    className="wr-btn-secondary px-8 py-3 transition">
                     🔄 Try Again
                   </button>
-                  <button className="px-8 py-3 rounded-xl font-bold text-white transition hover:scale-105"
-                    style={{ background: 'linear-gradient(135deg, #7c3aed, #f59e0b)' }}>
+                  <button className="wr-btn-primary px-8 py-3 transition hover:scale-105">
                     🚀 Start Full Simulation
                   </button>
                 </div>
